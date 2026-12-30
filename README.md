@@ -6,7 +6,9 @@ Python tools for the [Punched Media Format](https://github.com/tjdavey/punched-m
 `check.py` has two functions:
 
 - `check(data)` checks the bytes of a `.pmf` file against the specification. It
-  returns the punched positions as cards of frames, or raises `ValueError`.
+  returns the punched positions as cards of frames, or raises `ValueError`. It is
+  stricter than a normal reader, because it also rejects metadata values that do
+  not match their type.
 - `listing_bytes(text)` converts an annotated hex listing to bytes.
 
 ## Tests
@@ -19,3 +21,7 @@ Some tests use the example files in the specification repository. By default the
 are read from a `punched-media-format` folder next to this one. To use another
 location, set `PMF_EXAMPLES` to the path of the `examples` folder. If the files are
 not found, those tests are skipped.
+
+## Licence
+
+Copyright 2026 Tristan Davey. Licensed under the [MIT licence](LICENSE).
